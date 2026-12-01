@@ -12,6 +12,8 @@ Standalone and framework-agnostic. No account, database, collector, model creden
 
 [Watch the short browser demonstration](docs/screenshots/agent-demo.webm) · [Follow the narrated walkthrough](docs/demo-walkthrough.md)
 
+This standalone project informs Sagekeel CORE, an AI performance engine under active development; this repository is not a release of CORE.
+
 ## Useful when
 
 - A tool fails after several model decisions: inspect its recorded arguments, error category, and explicit retry relationship.
