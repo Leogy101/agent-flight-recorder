@@ -30,6 +30,8 @@ One native file has one trace and one recording ID. Defaults cap files at 25 MiB
 
 Capture closure, application outcome, and payload availability are independent. A closed file may contain unfinished operations; a successful root may lack recording finalization; omitted content may be intentional. Parent links describe nesting and explicit links describe supplied relationships. Neither timestamp sorting nor repeated operation names proves causality.
 
+In Python, `load_recording()` sets `partial` when the parser skips malformed JSON, such as a truncated final line. Check `warnings` independently. A readable recording can report `partial=False` alongside `missing_capture_end` or `sequence_gap` because every line parsed, even though evidence of some events is missing.
+
 A reduced export is a new artifact rebuilt from an allowlist. It keeps evidence warnings and relative timing, replaces labels, remaps IDs, and removes payloads and arbitrary metadata. It never edits the original file.
 
 ## Deliberate exclusions
