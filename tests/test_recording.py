@@ -188,9 +188,13 @@ class RecordingTests(unittest.TestCase):
 
     def test_missing_closure_root_and_open_spans_are_distinct(self):
         events = recording()
-        self.assertEqual(codes(events[:-1]), {"missing_capture_end"})
+        open_capture = load_recording(encoded(events[:-1]), from_text=True)
+        self.assertFalse(open_capture["partial"])
+        self.assertEqual({item["code"] for item in open_capture["warnings"]}, {"missing_capture_end"})
         missing_end = [events[0], events[1], events[3]]
-        issues = codes(missing_end)
+        missing_span = load_recording(encoded(missing_end), from_text=True)
+        self.assertFalse(missing_span["partial"])
+        issues = {item["code"] for item in missing_span["warnings"]}
         self.assertTrue({"missing_span_end", "missing_root_end", "capture_closed_with_open_spans", "sequence_gap", "capture_count_mismatch"}.issubset(issues))
         self.assertEqual(missing_end[1]["data"].get("status"), None)
 
